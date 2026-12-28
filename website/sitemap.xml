@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://leica.hoangha.shop/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leica.hoangha.shop/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://leica.hoangha.shop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leica.hoangha.shop/"/>
+  </url>
+  <url>
+    <loc>https://leica.hoangha.shop/vi/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://leica.hoangha.shop/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://leica.hoangha.shop/vi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leica.hoangha.shop/"/>
+  </url>
+</urlset>

@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leica camera port, English builds: English UI, film looks, fixes</title>
+<meta name="description" content="Unofficial English builds of a community Leica-look camera port for Android. English UI, 8 film looks, bug fixes and telemetry off. Downloads for Mi 10T Lite, POCO X8 Pro, iQOO 13 and iQOO Neo 11.">
+<link rel="canonical" href="https://leica.hoangha.shop/">
+<link rel="alternate" hreflang="en" href="https://leica.hoangha.shop/">
+<link rel="alternate" hreflang="vi" href="https://leica.hoangha.shop/vi/">
+<link rel="alternate" hreflang="x-default" href="https://leica.hoangha.shop/">
+<meta name="theme-color" content="#17140f">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leica camera port, English builds">
+<meta property="og:title" content="Leica camera port, English builds">
+<meta property="og:description" content="Unofficial English builds of a community Leica-look camera port for Android: English UI, 8 film looks, bug fixes, telemetry off.">
+<meta property="og:url" content="https://leica.hoangha.shop/">
+<meta property="og:image" content="https://leica.hoangha.shop/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Title text over a film strip of four film looks applied to the same test scene">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Leica camera port, English builds">
+<meta name="twitter:description" content="Unofficial English builds of a community Leica-look camera port for Android: English UI, 8 film looks, bug fixes, telemetry off.">
+<meta name="twitter:image" content="https://leica.hoangha.shop/og-image.png">
+<link rel="stylesheet" href="/assets/site.css?v=20261228">
+<script src="/assets/site.js?v=20261228" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Leica camera port, English builds",
+      "description": "Unofficial English build of a community Leica-look camera port for Android, with English UI, 8 film-look styles, bug fixes and telemetry turned off.",
+      "applicationCategory": "PhotographyApplication",
+      "operatingSystem": "Android",
+      "softwareVersion": "1.1.0",
+      "datePublished": "2026-12-28",
+      "fileSize": "442MB",
+      "downloadUrl": "https://github.com/hoanglt1223/leica-port/releases",
+      "url": "https://leica.hoangha.shop/",
+      "image": "https://leica.hoangha.shop/og-image.png",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "codeRepository": "https://github.com/hoanglt1223/leica-port"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is this an official Leica or Xiaomi app?", "acceptedAnswer": { "@type": "Answer", "text": "No. This is an unofficial community project, not affiliated with, endorsed by or sponsored by Leica Camera AG, Xiaomi, vivo, OPPO or Qualcomm. The camera app is the work of its original porter and builds on Xiaomi software. This project only ships patch scripts, translations and patched builds." } },
+        { "@type": "Question", "name": "Why do I have to uninstall other builds first?", "acceptedAnswer": { "@type": "Answer", "text": "These builds are signed with a different key from the original port and from other builds, so Android refuses to update over them. Uninstall every build of com.kobbin.leica.wmrebuild first. Uninstalling deletes the app's settings." } },
+        { "@type": "Question", "name": "Will it work on my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Only the Mi 10T Lite / Redmi Note 9 Pro 5G (gauguin) build has been tested on a phone. The POCO X8 Pro, iQOO 13 and iQOO Neo 11 builds pass static checks but have not been run on a phone yet. 261 other OPPO, vivo, Redmi and Xiaomi models have a profile in the app that nobody in this project has tried. On any other phone the app may open only the main camera, or not start." } },
+        { "@type": "Question", "name": "Does the app send data anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "The patch turns off OneTrack analytics, the camera cloud-config requests and the watermark network-time probe. Measured on gauguin, the app produced 0 bytes of network traffic over a launch plus 3 shots." } },
+        { "@type": "Question", "name": "Should I pick the slim or the full APK?", "acceptedAnswer": { "@type": "Answer", "text": "Slim is recommended for gauguin and POCO X8 Pro. It drops models and DSP files that a phone without a Qualcomm Hexagon HTP DSP cannot use. The full build keeps every model and DSP file. On a Snapdragon 8 Elite phone, use an iQOO build." } },
+        { "@type": "Question", "name": "Why are Leica styles slow on my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Leica styles use the Qualcomm Hexagon DSP where available. Elsewhere they fall back to CPU, ONNX Runtime or LUT, which is slower: tens of seconds per photo. MediaTek and Exynos phones only get the fallback." } },
+        { "@type": "Question", "name": "Can I build it myself?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, if you have the original port APK (com.kobbin.leica.wmrebuild 8.0.0), which is not distributed here. The repository README lists the tools and the build commands. The scripts and translations are MIT licensed; the original app and the APKs are not." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand-link" href="/" aria-label="Leica camera port, English builds: home">
+      <img src="/favicon.svg" alt="" width="28" height="28">
+      <span>Leica port <span class="muted">EN</span></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#download">Download</a>
+      <a href="#looks">Film looks</a>
+      <a href="#phones">Phones</a>
+      <a href="#install">Install</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="lang" href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 id="hero-title">Leica camera port, English builds</h1>
+        <p class="lede">An unofficial English build of a community Leica-look camera port for Android. English UI, eight film looks, bug fixes, telemetry off.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+            Download APK
+          </a>
+          <a class="btn" href="https://github.com/hoanglt1223/leica-port">Source on GitHub</a>
+        </div>
+        <p class="hero-note">Unofficial community project. Not affiliated with or endorsed by Leica Camera AG, Xiaomi, vivo, OPPO or Qualcomm. The app is the work of its original porter; this project ships patch scripts, translations and builds.</p>
+      </div>
+      <figure class="hero-figure"><img src="/assets/img/looks/film-warm.webp" width="760" height="440" alt="Test scene in the Warm Film look: a drawn sunset over hills, a lake and a flower meadow" fetchpriority="high"><figcaption><span>1</span> Warm Film, applied to a test scene by the app's own LUT script</figcaption></figure>
+    </div>
+    <div class="strip" aria-label="Film looks, one frame each">
+      <ol>
+        <li><a href="#looks" data-look="film-warm"><img src="/assets/img/looks/film-warm-thumb.webp" width="380" height="220" alt="Test scene in the Warm Film look"><span class="edge"><b>1</b>Warm Film</span></a></li>
+        <li><a href="#looks" data-look="film-portrait"><img src="/assets/img/looks/film-portrait-thumb.webp" width="380" height="220" alt="Test scene in the Portrait Film look"><span class="edge"><b>2</b>Portrait Film</span></a></li>
+        <li><a href="#looks" data-look="film-chrome"><img src="/assets/img/looks/film-chrome-thumb.webp" width="380" height="220" alt="Test scene in the Cool Chrome look"><span class="edge"><b>3</b>Cool Chrome</span></a></li>
+        <li><a href="#looks" data-look="film-matte"><img src="/assets/img/looks/film-matte-thumb.webp" width="380" height="220" alt="Test scene in the Faded Matte look"><span class="edge"><b>4</b>Faded Matte</span></a></li>
+        <li><a href="#looks" data-look="film-teal-orange"><img src="/assets/img/looks/film-teal-orange-thumb.webp" width="380" height="220" alt="Test scene in the Teal and Orange look" loading="lazy"><span class="edge"><b>5</b>Teal &amp; Orange</span></a></li>
+        <li><a href="#looks" data-look="film-vivid"><img src="/assets/img/looks/film-vivid-thumb.webp" width="380" height="220" alt="Test scene in the Vivid Slide look" loading="lazy"><span class="edge"><b>6</b>Vivid Slide</span></a></li>
+        <li><a href="#looks" data-look="film-mono-hc"><img src="/assets/img/looks/film-mono-hc-thumb.webp" width="380" height="220" alt="Test scene in the Mono Contrast look" loading="lazy"><span class="edge"><b>7</b>Mono Contrast</span></a></li>
+        <li><a href="#looks" data-look="film-mono-soft"><img src="/assets/img/looks/film-mono-soft-thumb.webp" width="380" height="220" alt="Test scene in the Mono Soft look" loading="lazy"><span class="edge"><b>8</b>Mono Soft</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap feature-grid">
+      <div class="section-head">
+        <h2 id="features-title">What the patch changes</h2>
+        <p>The original port is a HyperOS camera with Leica looks (package <code>com.kobbin.leica.wmrebuild</code>, version 8.0.0). These builds keep the app and patch it.</p>
+      </div>
+      <dl class="features">
+        <div>
+          <dt>English UI</dt>
+          <dd><span class="figure">682 + 150 strings</span><br>Hard-coded strings in code, resource strings, manifest labels and device catalogue names, all translated.</dd>
+        </div>
+        <div>
+          <dt>Eight film looks</dt>
+          <dd>Warm Film, Portrait Film, Cool Chrome, Faded Matte, Teal &amp; Orange, Vivid Slide, Mono Contrast and Mono Soft, in the tone picker and the Styles editor. Built by our own script from simple tone and colour operations.</dd>
+        </div>
+        <div>
+          <dt>Fixes</dt>
+          <dd>No more freeze when switching lenses right after a capture. The Leica Styles entry stays after Back or Home. No crash on the Perfect M9 tone. The background rendering notice clears itself after 4 seconds. The app picks your phone's profile on first launch.</dd>
+        </div>
+        <div>
+          <dt>Telemetry off</dt>
+          <dd><span class="figure">0 bytes of network traffic measured on gauguin</span><br>OneTrack analytics, camera cloud-config requests and the watermark network-time probe are off; the watermark uses the device clock. Measured over a launch plus 3 shots.</dd>
+        </div>
+        <div>
+          <dt>2x without a tele lens</dt>
+          <dd>The 2x zoom stop can be a crop of the main camera on phones that have no telephoto.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="download" aria-labelledby="download-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="download-title">Download</h2>
+        <p>Pick the build for your phone. Every build also carries the 261 profiles built into the app.</p>
+      </div>
+      <div class="downloads">
+        <article class="device latest" aria-labelledby="dl-poco">
+          <header>
+            <span class="badge built">Built, not tested</span>
+            <h3 id="dl-poco">POCO X8 Pro / REDMI Turbo 5</h3>
+            <p class="codes">klee · 2511FPC34G · 2511FPC34I · 2511FRT34C</p>
+            <p class="meta">v1.1.0 · 28 Dec 2026 · Dimensity 8500, styles run on CPU</p>
+          </header>
+          <div class="actions">
+            <a class="btn btn-small btn-rec" href="https://github.com/hoanglt1223/leica-port/releases/download/v1.1.0/leica-pocox8pro-en-slim.apk">Slim, recommended <span class="size">442 MB</span></a>
+            <a class="btn btn-small" href="https://github.com/hoanglt1223/leica-port/releases/download/v1.1.0/leica-pocox8pro-en.apk">Full <span class="size">551 MB</span></a>
+          </div>
+          <p class="meta muted">Static checks only. Profile from published specs; camera ids not measured.</p>
+        </article>
+        <article class="device" aria-labelledby="dl-gauguin">
+          <header>
+            <span class="badge tested">Tested</span>
+            <h3 id="dl-gauguin">Mi 10T Lite / Redmi Note 9 Pro 5G</h3>
+            <p class="codes">gauguin · SM7225 · also Mi 10i</p>
+            <p class="meta">v1.0.1 · 15 Nov 2026 · tested on LineageOS 24</p>
+          </header>
+          <div class="actions">
+            <a class="btn btn-small btn-rec" href="https://github.com/hoanglt1223/leica-port/releases/download/v1.0.1/leica-gauguin-en-slim.apk">Slim, recommended <span class="size">442 MB</span></a>
+            <a class="btn btn-small" href="https://github.com/hoanglt1223/leica-port/releases/download/v1.0.1/leica-gauguin-en.apk">Full <span class="size">551 MB</span></a>
+          </div>
+          <p class="meta muted">Photos at 0.6x, 1x and 2x, Pro controls, film styles, watermark, 15 of 15 lens switches without a freeze.</p>
+        </article>
+        <article class="device" aria-labelledby="dl-iqoo13">
+          <header>
+            <span class="badge built">Built, not tested</span>
+            <h3 id="dl-iqoo13">vivo iQOO 13</h3>
+            <p class="codes">V2408A · V2408 · I2401</p>
+            <p class="meta">v1.0.0 · 12 Nov 2026 · styles on the Snapdragon 8 Elite DSP</p>
+          </header>
+          <div class="actions">
+            <a class="btn btn-small btn-rec" href="https://github.com/hoanglt1223/leica-port/releases/download/v1.0.0/leica-iqoo13-en.apk">Download APK <span class="size">554 MB</span></a>
+          </div>
+          <p class="meta muted">Static checks only: signature, alignment, manifest, profile.</p>
+        </article>
+        <article class="device" aria-labelledby="dl-iqooneo11">
+          <header>
+            <span class="badge built">Built, not tested</span>
+            <h3 id="dl-iqooneo11">vivo iQOO Neo 11</h3>
+            <p class="codes">V2520A</p>
+            <p class="meta">v1.0.0 · 12 Nov 2026</p>
+          </header>
+          <div class="actions">
+            <a class="btn btn-small btn-rec" href="https://github.com/hoanglt1223/leica-port/releases/download/v1.0.0/leica-iqooneo11-en.apk">Download APK <span class="size">554 MB</span></a>
+          </div>
+          <p class="meta muted">Static checks only. Not yet run on a phone.</p>
+        </article>
+      </div>
+
+      <p class="callout"><strong>Uninstall every other build of the app first,</strong> including the original port. These builds use a different signing key, so Android will not update over another build. Uninstalling deletes the app's settings.</p>
+
+      <div class="verify">
+        <div>
+          <h3>Check the file</h3>
+          <p class="muted">Compare the SHA-256 of your download with the release's checksum file.</p>
+          <ul>
+            <li><a href="https://github.com/hoanglt1223/leica-port/releases/download/v1.1.0/SHA256SUMS">SHA256SUMS for v1.1.0</a> (POCO X8 Pro)</li>
+            <li><a href="https://github.com/hoanglt1223/leica-port/releases/download/v1.0.1/SHA256SUMS">SHA256SUMS for v1.0.1</a> (gauguin)</li>
+            <li><a href="https://github.com/hoanglt1223/leica-port/releases/download/v1.0.0/SHA256SUMS">SHA256SUMS for v1.0.0</a> (iQOO)</li>
+            <li><a href="https://github.com/hoanglt1223/leica-port/releases">All releases and notes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Signer certificate</h3>
+          <p class="muted">SHA-256 of the signing certificate, as shown by <code>apksigner verify --print-certs</code>.</p>
+          <div class="fingerprint">
+            <code id="cert">b08fa019b40d2e08f258cb18d7a7a90cb5e9d2bd271a50adf1da4d8cb0b17f9b</code>
+            <button class="copy" type="button" hidden data-done="Copied" data-fail="Select and copy">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="looks" aria-labelledby="looks-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="looks-title">Eight film looks</h2>
+        <p>The same drawn test scene (a sunset over a lake and a flower meadow) before and after each look. Rendered with <code>film_luts.py</code> from the repo, the script that builds the LUTs inside the app.</p>
+      </div>
+      <div class="gallery">
+        <div>
+          <figure class="compare">
+            <img class="before" src="/assets/img/looks/original.webp" width="760" height="440" alt="Test scene without a film look: a drawn sunset over hills, a lake and a flower meadow" loading="lazy" decoding="async">
+            <img class="after" src="/assets/img/looks/film-warm.webp" width="760" height="440" alt="The same photo in the Warm Film look" loading="lazy" decoding="async">
+            <span class="divider" aria-hidden="true"></span>
+            <span class="grip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+            <span class="tag tag-before" aria-hidden="true">Original</span>
+            <span class="tag tag-after" aria-hidden="true">Warm Film</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Before and after divider position" aria-valuetext="Warm Film">
+          </figure>
+          <p class="compare-caption">Drag to compare. In the app the preview shows the M9 tone; the film look is applied to the saved photo.</p>
+        </div>
+        <fieldset class="looks">
+          <legend>Choose a look</legend>
+          <div class="looks-grid">
+            <label class="look"><input type="radio" name="look" value="film-warm" checked data-src="/assets/img/looks/film-warm.webp" data-name="Warm Film" data-alt="The same photo in the Warm Film look" data-desc="Warm Film: warmer reds, cooler blues pulled back, a gentle S-curve and slightly lifted blacks."><img src="/assets/img/looks/film-warm-thumb.webp" width="380" height="220" alt="" loading="lazy"><span>Warm Film</span></label>
+            <label class="look"><input type="radio" name="look" value="film-portrait" data-src="/assets/img/looks/film-portrait.webp" data-name="Portrait Film" data-alt="The same photo in the Portrait Film look" data-desc="Portrait Film: softer contrast, pastel greens and gently warmer midtones."><img src="/assets/img/looks/film-portrait-thumb.webp" width="380" height="220" alt="" loading="lazy"><span>Portrait Film</span></label>
+            <label class="look"><input type="radio" name="look" value="film-chrome" data-src="/assets/img/looks/film-chrome.webp" data-name="Cool Chrome" data-alt="The same photo in the Cool Chrome look" data-desc="Cool Chrome: a cooler balance and strong contrast; blues stay, other colours are muted."><img src="/assets/img/looks/film-chrome-thumb.webp" width="380" height="220" alt="" loading="lazy"><span>Cool Chrome</span></label>
+            <label class="look"><input type="radio" name="look" value="film-matte" data-src="/assets/img/looks/film-matte.webp" data-name="Faded Matte" data-alt="The same photo in the Faded Matte look" data-desc="Faded Matte: lifted blacks, low saturation and a soft split tone."><img src="/assets/img/looks/film-matte-thumb.webp" width="380" height="220" alt="" loading="lazy"><span>Faded Matte</span></label>
+            <label class="look"><input type="radio" name="look" value="film-teal-orange" data-src="/assets/img/looks/film-teal-orange.webp" data-name="Teal &amp; Orange" data-alt="The same photo in the Teal and Orange look" data-desc="Teal &amp; Orange: teal shadows, orange highlights and extra contrast."><img src="/assets/img/looks/film-teal-orange-thumb.webp" width="380" height="220" alt="" loading="lazy"><span>Teal &amp; Orange</span></label>
+            <label class="look"><input type="radio" name="look" value="film-vivid" data-src="/assets/img/looks/film-vivid.webp" data-name="Vivid Slide" data-alt="The same photo in the Vivid Slide look" data-desc="Vivid Slide: high contrast and rich saturation, in the spirit of slide film."><img src="/assets/img/looks/film-vivid-thumb.webp" width="380" height="220" alt="" loading="lazy"><span>Vivid Slide</span></label>
+            <label class="look"><input type="radio" name="look" value="film-mono-hc" data-src="/assets/img/looks/film-mono-hc.webp" data-name="Mono Contrast" data-alt="The same photo in the Mono Contrast look" data-desc="Mono Contrast: black and white with hard contrast."><img src="/assets/img/looks/film-mono-hc-thumb.webp" width="380" height="220" alt="" loading="lazy"><span>Mono Contrast</span></label>
+            <label class="look"><input type="radio" name="look" value="film-mono-soft" data-src="/assets/img/looks/film-mono-soft.webp" data-name="Mono Soft" data-alt="The same photo in the Mono Soft look" data-desc="Mono Soft: gentle black and white with a faint warm tone and lifted blacks."><img src="/assets/img/looks/film-mono-soft-thumb.webp" width="380" height="220" alt="" loading="lazy"><span>Mono Soft</span></label>
+          </div>
+          <p class="look-desc" aria-live="polite">Warm Film: warmer reds, cooler blues pulled back, a gentle S-curve and slightly lifted blacks.</p>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="phones" aria-labelledby="phones-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="phones-title">Supported phones</h2>
+        <p>Honest status: only one phone has been tested. Whether the ultrawide or tele lens works depends on whether the phone's camera HAL lets a third-party app open it.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Leica styles use the Qualcomm Hexagon DSP where available and fall back to CPU, ONNX Runtime or LUT elsewhere, which takes tens of seconds per photo.</caption>
+          <thead>
+            <tr><th scope="col">Phone</th><th scope="col">Status</th><th scope="col">Build</th><th scope="col">Evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Mi 10T Lite 5G / Redmi Note 9 Pro 5G / Mi 10i <span class="muted">(gauguin, SM7225)</span></th><td><span class="badge tested">Tested</span></td><td><code>leica-gauguin-en-slim.apk</code>, <code>leica-gauguin-en.apk</code></td><td>Photos at 1x, 0.6x, 2x; Pro manual ISO, shutter, WB; M9, M9+, M10-R and film styles; Styles editor; watermark; lens switch 15/15 without freeze; no network traffic. LineageOS 24.</td></tr>
+            <tr><th scope="row">POCO X8 Pro / REDMI Turbo 5 <span class="muted">(klee, Dimensity 8500)</span></th><td><span class="badge built">Built, not tested</span></td><td><code>leica-pocox8pro-en-slim.apk</code>, <code>leica-pocox8pro-en.apk</code></td><td>Static checks only. Profile from published specs (50 MP main + 8 MP ultrawide, 2x crop); camera ids not measured. No Hexagon DSP, so styles run on CPU.</td></tr>
+            <tr><th scope="row">vivo iQOO 13 <span class="muted">(V2408A, V2408, I2401)</span></th><td><span class="badge built">Built, not tested</span></td><td><code>leica-iqoo13-en.apk</code></td><td>Static checks only (signature, alignment, manifest, profile JSON).</td></tr>
+            <tr><th scope="row">vivo iQOO Neo 11 <span class="muted">(V2520A)</span></th><td><span class="badge built">Built, not tested</span></td><td><code>leica-iqooneo11-en.apk</code></td><td>Static checks only.</td></tr>
+            <tr><th scope="row">261 OPPO, vivo, Redmi and Xiaomi models</th><td><span class="badge profile">Profile in app, untested</span></td><td>Any build; the app picks the profile by model code</td><td>Profiles come from manufacturer specs in the original app. Nobody in this project has tried them.</td></tr>
+            <tr><th scope="row">Everything else</th><td><span class="badge profile">Unknown</span></td><td>Any build</td><td>The app may open only the main camera, or not start. <a href="#request">Request a profile</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="profiles">
+        <div class="profiles-head">
+          <div>
+            <h3>Find your phone in the built-in profiles</h3>
+            <p class="muted">261 profiles, catalogue date 2026-10-20. A profile only tells the app which lenses to expect.</p>
+          </div>
+          <div class="search" hidden>
+            <label for="profile-search">Model name or code</label>
+            <input id="profile-search" type="search" placeholder="e.g. Find X8 or 2410" autocomplete="off" spellcheck="false">
+            <output for="profile-search" aria-live="polite" data-template="{n} matching models"></output>
+          </div>
+        </div>
+        <div class="brands">
+<details class="brand" data-brand><summary><span>OPPO</span> <span class="count">94</span></summary><ul class="models">
+<li><span class="m">OPPO A1 5G</span> <code>PHS110</code></li>
+<li><span class="m">OPPO A1 Pro</span> <code>PHQ110</code></li>
+<li><span class="m">OPPO A1 Vitality Edition</span> <code>PHJ110</code></li>
+<li><span class="m">OPPO A1x</span> <code>PHJ110</code></li>
+<li><span class="m">OPPO A2</span> <code>PJB110</code></li>
+<li><span class="m">OPPO A2 Pro</span> <code>PJG110</code></li>
+<li><span class="m">OPPO A2m</span> <code>PJU110</code></li>
+<li><span class="m">OPPO A2x</span> <code>PJS110</code></li>
+<li><span class="m">OPPO A3</span> <code>PKA110</code></li>
+<li><span class="m">OPPO A3 Pro</span> <code>PJY110</code></li>
+<li><span class="m">OPPO A3 Vitality Edition</span> <code>PKD110</code></li>
+<li><span class="m">OPPO A36</span> <code>PESM10</code></li>
+<li><span class="m">OPPO A3x</span> <code>PKD130</code></li>
+<li><span class="m">OPPO A5</span> <code>PKQ110</code></li>
+<li><span class="m">OPPO A5 Pro</span> <code>PKP110</code></li>
+<li><span class="m">OPPO A5 Vitality Edition</span> <code>PKV110</code></li>
+<li><span class="m">OPPO A57</span> <code>PFTM20</code></li>
+<li><span class="m">OPPO A58</span> <code>PHJ110</code></li>
+<li><span class="m">OPPO A58x</span> <code>PHJ110</code></li>
+<li><span class="m">OPPO A5m</span> <code>PKW110</code></li>
+<li><span class="m">OPPO A5x</span> <code>PKW110</code></li>
+<li><span class="m">OPPO A6</span> <code>PLS120</code></li>
+<li><span class="m">OPPO A6 Pro</span> <code>PLN110</code></li>
+<li><span class="m">OPPO A6k</span> <code>PLT120</code></li>
+<li><span class="m">OPPO A6m</span> <code>PLT140</code></li>
+<li><span class="m">OPPO A6s Pro</span> <code>PMT110</code></li>
+<li><span class="m">OPPO A6t</span> <code>PLT140</code></li>
+<li><span class="m">OPPO A6t+</span> <code>PLT140</code></li>
+<li><span class="m">OPPO A6x</span> <code>PLT140</code></li>
+<li><span class="m">OPPO A7 Pro</span> <code>PYE110</code></li>
+<li><span class="m">OPPO A7 Pro Max</span> <code>PYC110</code></li>
+<li><span class="m">OPPO A96</span> <code>PFUM10</code></li>
+<li><span class="m">OPPO A97</span> <code>PFTM10</code></li>
+<li><span class="m">OPPO Find N2</span> <code>PGU110</code></li>
+<li><span class="m">OPPO Find N2 Flip</span> <code>PGT110</code></li>
+<li><span class="m">OPPO Find N3</span> <code>PHN110</code></li>
+<li><span class="m">OPPO Find N3 Flip</span> <code>PHT110</code></li>
+<li><span class="m">OPPO Find N5</span> <code>PKH110</code></li>
+<li><span class="m">OPPO Find N6</span> <code>PLP110</code></li>
+<li><span class="m">OPPO Find X10</span> <code>PMW110</code></li>
+<li><span class="m">OPPO Find X10 E</span> <code>PNA110</code></li>
+<li><span class="m">OPPO Find X10 Pro Max</span> <code>PMX110</code></li>
+<li><span class="m">OPPO Find X5</span> <code>PFFM10</code></li>
+<li><span class="m">OPPO Find X5 Pro</span> <code>PFEM10</code></li>
+<li><span class="m">OPPO Find X5 Pro Dimensity Edition</span> <code>PFFM20</code></li>
+<li><span class="m">OPPO Find X6</span> <code>PGFM10</code></li>
+<li><span class="m">OPPO Find X6 Pro</span> <code>PGEM10</code></li>
+<li><span class="m">OPPO Find X7</span> <code>PHZ110</code></li>
+<li><span class="m">OPPO Find X7 Ultra</span> <code>PHY110</code></li>
+<li><span class="m">OPPO Find X8</span> <code>PKB110</code></li>
+<li><span class="m">OPPO Find X8 Pro</span> <code>PKC110</code></li>
+<li><span class="m">OPPO Find X8 Pro Satellite Edition</span> <code>PKC130</code></li>
+<li><span class="m">OPPO Find X8 Ultra</span> <code>PKJ110</code></li>
+<li><span class="m">OPPO Find X8s</span> <code>PKT110</code></li>
+<li><span class="m">OPPO Find X8s+</span> <code>PLB110</code></li>
+<li><span class="m">OPPO Find X9</span> <code>PLJ110</code></li>
+<li><span class="m">OPPO Find X9 Pro</span> <code>PLG110</code></li>
+<li><span class="m">OPPO Find X9 Pro Satellite Edition</span> <code>PLG120</code></li>
+<li><span class="m">OPPO Find X9 Ultra</span> <code>PMA110</code></li>
+<li><span class="m">OPPO Find X9s Pro</span> <code>PME110</code></li>
+<li><span class="m">OPPO K10</span> <code>PGJM10</code></li>
+<li><span class="m">OPPO K10 Pro</span> <code>PGIM10</code></li>
+<li><span class="m">OPPO K10x</span> <code>PGGM10</code></li>
+<li><span class="m">OPPO K11</span> <code>PJC110</code></li>
+<li><span class="m">OPPO K11x</span> <code>PHF110</code></li>
+<li><span class="m">OPPO K12</span> <code>PJR110</code></li>
+<li><span class="m">OPPO K12 Plus</span> <code>PKS110</code></li>
+<li><span class="m">OPPO K12s</span> <code>PLD110</code></li>
+<li><span class="m">OPPO K12x</span> <code>PJT110</code></li>
+<li><span class="m">OPPO K13 Turbo</span> <code>PLM110</code></li>
+<li><span class="m">OPPO K13 Turbo Pro</span> <code>PLE110</code></li>
+<li><span class="m">OPPO K15 Pro</span> <code>PMH110</code></li>
+<li><span class="m">OPPO K15 Pro+</span> <code>PMG110</code></li>
+<li><span class="m">OPPO Reno10</span> <code>PHW110</code></li>
+<li><span class="m">OPPO Reno10 Pro</span> <code>PHV110</code></li>
+<li><span class="m">OPPO Reno10 Pro+</span> <code>PHU110</code></li>
+<li><span class="m">OPPO Reno11</span> <code>PJH110</code></li>
+<li><span class="m">OPPO Reno11 Pro</span> <code>PJJ110</code></li>
+<li><span class="m">OPPO Reno12</span> <code>PJV110</code></li>
+<li><span class="m">OPPO Reno12 Pro</span> <code>PJW110</code></li>
+<li><span class="m">OPPO Reno13</span> <code>PKM110</code></li>
+<li><span class="m">OPPO Reno13 Pro</span> <code>PKK110</code></li>
+<li><span class="m">OPPO Reno14</span> <code>PLA110</code></li>
+<li><span class="m">OPPO Reno14 Pro</span> <code>PKZ110</code></li>
+<li><span class="m">OPPO Reno15</span> <code>PLW110</code></li>
+<li><span class="m">OPPO Reno15 Pro</span> <code>PLV110</code></li>
+<li><span class="m">OPPO Reno15c</span> <code>PMD110</code></li>
+<li><span class="m">OPPO Reno16</span> <code>PMM110</code></li>
+<li><span class="m">OPPO Reno16 Pro</span> <code>PMK110</code></li>
+<li><span class="m">OPPO Reno8</span> <code>PGBM10</code></li>
+<li><span class="m">OPPO Reno8 Pro</span> <code>PGAM10</code></li>
+<li><span class="m">OPPO Reno8 Pro+</span> <code>PFZM10</code></li>
+<li><span class="m">OPPO Reno9 Pro+ 5G</span> <code>PGW110</code></li>
+<li><span class="m">OPPO Reno9 Series</span> <code>PGX110, PHM110</code></li>
+</ul></details>
+<details class="brand" data-brand><summary><span>Redmi</span> <span class="count">47</span></summary><ul class="models">
+<li><span class="m">REDMI 10a</span> <code>-</code></li>
+<li><span class="m">REDMI 12</span> <code>-</code></li>
+<li><span class="m">REDMI 14c</span> <code>-</code></li>
+<li><span class="m">REDMI K50</span> <code>-</code></li>
+<li><span class="m">REDMI K50 Gaming Edition</span> <code>-</code></li>
+<li><span class="m">REDMI K50 Pro</span> <code>-</code></li>
+<li><span class="m">REDMI K60</span> <code>-</code></li>
+<li><span class="m">REDMI K60 Pro</span> <code>-</code></li>
+<li><span class="m">REDMI K60 Ultra</span> <code>-</code></li>
+<li><span class="m">REDMI K60e</span> <code>-</code></li>
+<li><span class="m">REDMI K70</span> <code>-</code></li>
+<li><span class="m">REDMI K70 Pro</span> <code>-</code></li>
+<li><span class="m">REDMI K70 Ultra</span> <code>-</code></li>
+<li><span class="m">REDMI K70e</span> <code>-</code></li>
+<li><span class="m">REDMI K80</span> <code>-</code></li>
+<li><span class="m">REDMI K80 Pro</span> <code>-</code></li>
+<li><span class="m">REDMI K80 Ultra</span> <code>-</code></li>
+<li><span class="m">REDMI K90</span> <code>-</code></li>
+<li><span class="m">REDMI K90 Pro Max</span> <code>-</code></li>
+<li><span class="m">REDMI K90 Ultra</span> <code>-</code></li>
+<li><span class="m">REDMI Note 11e</span> <code>-</code></li>
+<li><span class="m">REDMI Note 11e Pro</span> <code>-</code></li>
+<li><span class="m">REDMI Note 11r</span> <code>-</code></li>
+<li><span class="m">REDMI Note 11t Pro</span> <code>-</code></li>
+<li><span class="m">REDMI Note 11t Pro+</span> <code>-</code></li>
+<li><span class="m">REDMI Note 12</span> <code>-</code></li>
+<li><span class="m">REDMI Note 12 Pro</span> <code>-</code></li>
+<li><span class="m">REDMI Note 12 Pro Speed Edition</span> <code>-</code></li>
+<li><span class="m">REDMI Note 12 Turbo</span> <code>-</code></li>
+<li><span class="m">REDMI Note 12r</span> <code>-</code></li>
+<li><span class="m">REDMI Note 12r Pro</span> <code>-</code></li>
+<li><span class="m">REDMI Note 12t Pro</span> <code>-</code></li>
+<li><span class="m">REDMI Note 13</span> <code>-</code></li>
+<li><span class="m">REDMI Note 13 Pro</span> <code>-</code></li>
+<li><span class="m">REDMI Note 13r Pro</span> <code>-</code></li>
+<li><span class="m">REDMI Note 14</span> <code>-</code></li>
+<li><span class="m">REDMI Note 14 Pro</span> <code>-</code></li>
+<li><span class="m">REDMI Note 15</span> <code>-</code></li>
+<li><span class="m">REDMI Note 15 Pro</span> <code>-</code></li>
+<li><span class="m">REDMI Note 15r</span> <code>-</code></li>
+<li><span class="m">REDMI Note 17</span> <code>-</code></li>
+<li><span class="m">REDMI Note 17 Pro</span> <code>-</code></li>
+<li><span class="m">REDMI Turbo 3</span> <code>-</code></li>
+<li><span class="m">REDMI Turbo 4</span> <code>-</code></li>
+<li><span class="m">REDMI Turbo 4 Pro</span> <code>-</code></li>
+<li><span class="m">REDMI Turbo 5</span> <code>-</code></li>
+<li><span class="m">REDMI Turbo 5 Max</span> <code>-</code></li>
+</ul></details>
+<details class="brand" data-brand><summary><span>vivo</span> <span class="count">88</span></summary><ul class="models">
+<li><span class="m">vivo S15</span> <code>V2203A</code></li>
+<li><span class="m">vivo S15 Pro</span> <code>V2207A</code></li>
+<li><span class="m">vivo S15e</span> <code>V2190A</code></li>
+<li><span class="m">vivo S16</span> <code>V2244A</code></li>
+<li><span class="m">vivo S16 Pro</span> <code>V2245A</code></li>
+<li><span class="m">vivo S16e</span> <code>V2239A</code></li>
+<li><span class="m">vivo S17</span> <code>V2282A, V2283A</code></li>
+<li><span class="m">vivo S17 Pro</span> <code>V2284A</code></li>
+<li><span class="m">vivo S17e</span> <code>V2285A</code></li>
+<li><span class="m">vivo S18</span> <code>V2323A</code></li>
+<li><span class="m">vivo S18 Pro</span> <code>V2344A</code></li>
+<li><span class="m">vivo S18e</span> <code>V2334A</code></li>
+<li><span class="m">vivo S19</span> <code>V2364A</code></li>
+<li><span class="m">vivo S19 Pro</span> <code>V2362A</code></li>
+<li><span class="m">vivo S20</span> <code>V2429A</code></li>
+<li><span class="m">vivo S20 Pro</span> <code>V2430A</code></li>
+<li><span class="m">vivo S30</span> <code>V2464A</code></li>
+<li><span class="m">vivo S30 Pro mini</span> <code>V2465A</code></li>
+<li><span class="m">vivo S50</span> <code>V2528A</code></li>
+<li><span class="m">vivo S50 Pro mini</span> <code>V2527A</code></li>
+<li><span class="m">vivo S60</span> <code>V2571A</code></li>
+<li><span class="m">vivo S60e</span> <code>V2572A</code></li>
+<li><span class="m">vivo X Flip</span> <code>V2256A</code></li>
+<li><span class="m">vivo X Fold</span> <code>V2178A</code></li>
+<li><span class="m">vivo X Fold +</span> <code>V2229A</code></li>
+<li><span class="m">vivo X Fold 2</span> <code>V2266A</code></li>
+<li><span class="m">vivo X Fold 3</span> <code>V2303A</code></li>
+<li><span class="m">vivo X Fold 3 Pro</span> <code>V2337A</code></li>
+<li><span class="m">vivo X Fold 5</span> <code>V2436A</code></li>
+<li><span class="m">vivo X Fold 6</span> <code>V2545A</code></li>
+<li><span class="m">vivo X100</span> <code>V2309A</code></li>
+<li><span class="m">vivo X100 Pro</span> <code>V2324A</code></li>
+<li><span class="m">vivo X100 Ultra</span> <code>V2366GA, V2366HA</code></li>
+<li><span class="m">vivo X100s</span> <code>V2359A</code></li>
+<li><span class="m">vivo X100s Pro</span> <code>V2324HA</code></li>
+<li><span class="m">vivo X200</span> <code>V2415A</code></li>
+<li><span class="m">vivo X200 Pro</span> <code>V2405A, V2405DA</code></li>
+<li><span class="m">vivo X200 Pro mini</span> <code>V2419A</code></li>
+<li><span class="m">vivo X200 Ultra</span> <code>V2454A, V2454DA</code></li>
+<li><span class="m">vivo X200s</span> <code>V2458A</code></li>
+<li><span class="m">vivo X300</span> <code>V2509A</code></li>
+<li><span class="m">vivo X300 Pro</span> <code>V2502A, V2502DA</code></li>
+<li><span class="m">vivo X300 Ultra</span> <code>V2547A, V2547DA</code></li>
+<li><span class="m">vivo X300e</span> <code>V2612A</code></li>
+<li><span class="m">vivo X300s</span> <code>V2548A</code></li>
+<li><span class="m">vivo X500</span> <code>V2609A</code></li>
+<li><span class="m">vivo X500 Pro</span> <code>V2608A, V2608DA</code></li>
+<li><span class="m">vivo X500 Pro Max</span> <code>V2602A, V2602DA</code></li>
+<li><span class="m">vivo X80</span> <code>V2183A</code></li>
+<li><span class="m">vivo X80 Pro</span> <code>V2185A, V2186A</code></li>
+<li><span class="m">vivo X90</span> <code>V2241A</code></li>
+<li><span class="m">vivo X90 Pro</span> <code>V2242A</code></li>
+<li><span class="m">vivo X90 Pro+</span> <code>V2227A</code></li>
+<li><span class="m">vivo X90s</span> <code>V2241HA</code></li>
+<li><span class="m">vivo Y10</span> <code>V2140A</code></li>
+<li><span class="m">vivo Y100</span> <code>V2313A</code></li>
+<li><span class="m">vivo Y100i</span> <code>V2279A</code></li>
+<li><span class="m">vivo Y200</span> <code>V2343A</code></li>
+<li><span class="m">vivo Y200gt</span> <code>V2361GA</code></li>
+<li><span class="m">vivo Y200i</span> <code>V2354A</code></li>
+<li><span class="m">vivo Y200t</span> <code>V2353DA</code></li>
+<li><span class="m">vivo Y300</span> <code>V2435A</code></li>
+<li><span class="m">vivo Y300 Pro</span> <code>V2410A</code></li>
+<li><span class="m">vivo Y300 Pro+</span> <code>V2456A</code></li>
+<li><span class="m">vivo Y300gt</span> <code>V2452GA</code></li>
+<li><span class="m">vivo Y300i</span> <code>V2444A</code></li>
+<li><span class="m">vivo Y300t</span> <code>V2445EA</code></li>
+<li><span class="m">vivo Y33s</span> <code>V2166A</code></li>
+<li><span class="m">vivo Y37 Pro</span> <code>V2354A</code></li>
+<li><span class="m">vivo Y500</span> <code>V2506A</code></li>
+<li><span class="m">vivo Y500 Pro</span> <code>V2516A</code></li>
+<li><span class="m">vivo Y500i</span> <code>V2531A</code></li>
+<li><span class="m">vivo Y505g</span> <code>V2443A</code></li>
+<li><span class="m">vivo Y52t</span> <code>V2166A</code></li>
+<li><span class="m">vivo Y6</span> <code>V2531A</code></li>
+<li><span class="m">vivo Y60</span> <code>V2559A</code></li>
+<li><span class="m">vivo Y600 Pro</span> <code>V2561A</code></li>
+<li><span class="m">vivo Y600 Turbo</span> <code>V2553A</code></li>
+<li><span class="m">vivo Y600i</span> <code>V2617A</code></li>
+<li><span class="m">vivo Y72t</span> <code>V2164A</code></li>
+<li><span class="m">vivo Y73t</span> <code>V2164PA</code></li>
+<li><span class="m">vivo Y77</span> <code>V2219A</code></li>
+<li><span class="m">vivo Y77e</span> <code>V2166BA</code></li>
+<li><span class="m">vivo Y77t</span> <code>V2278A</code></li>
+<li><span class="m">vivo Y78</span> <code>V2313A</code></li>
+<li><span class="m">vivo Y78+</span> <code>V2271A</code></li>
+<li><span class="m">vivo Y78m</span> <code>V2278A</code></li>
+<li><span class="m">vivo Y78t</span> <code>V2312BA</code></li>
+</ul></details>
+<details class="brand" data-brand><summary><span>Xiaomi</span> <span class="count">32</span></summary><ul class="models">
+<li><span class="m">Xiaomi 12</span> <code>-</code></li>
+<li><span class="m">Xiaomi 12 Pro</span> <code>-</code></li>
+<li><span class="m">Xiaomi 12 Pro Dimensity Edition</span> <code>-</code></li>
+<li><span class="m">Xiaomi 12S</span> <code>-</code></li>
+<li><span class="m">Xiaomi 12S Pro</span> <code>-</code></li>
+<li><span class="m">Xiaomi 12S Ultra</span> <code>-</code></li>
+<li><span class="m">Xiaomi 12X</span> <code>-</code></li>
+<li><span class="m">Xiaomi 13</span> <code>-</code></li>
+<li><span class="m">Xiaomi 13 Pro</span> <code>-</code></li>
+<li><span class="m">Xiaomi 13 Ultra</span> <code>-</code></li>
+<li><span class="m">Xiaomi 14</span> <code>-</code></li>
+<li><span class="m">Xiaomi 14 Pro</span> <code>-</code></li>
+<li><span class="m">Xiaomi 14 Ultra</span> <code>-</code></li>
+<li><span class="m">Xiaomi 15</span> <code>-</code></li>
+<li><span class="m">Xiaomi 15 Pro</span> <code>-</code></li>
+<li><span class="m">Xiaomi 15 Ultra</span> <code>-</code></li>
+<li><span class="m">Xiaomi 17</span> <code>-</code></li>
+<li><span class="m">Xiaomi 17 Max</span> <code>-</code></li>
+<li><span class="m">Xiaomi 17 Pro</span> <code>-</code></li>
+<li><span class="m">Xiaomi 17 Pro Max</span> <code>-</code></li>
+<li><span class="m">Xiaomi 17 Ultra</span> <code>-</code></li>
+<li><span class="m">Xiaomi 18 Pro</span> <code>-</code></li>
+<li><span class="m">Xiaomi 18 Pro Max</span> <code>-</code></li>
+<li><span class="m">Xiaomi Civi 1s</span> <code>-</code></li>
+<li><span class="m">Xiaomi Civi 2</span> <code>-</code></li>
+<li><span class="m">Xiaomi Civi 3</span> <code>-</code></li>
+<li><span class="m">Xiaomi Civi 4 Pro</span> <code>-</code></li>
+<li><span class="m">Xiaomi Civi 5 Pro</span> <code>-</code></li>
+<li><span class="m">Xiaomi MIX Flip 2</span> <code>-</code></li>
+<li><span class="m">Xiaomi MIX Fold 2</span> <code>-</code></li>
+<li><span class="m">Xiaomi MIX Fold 3</span> <code>-</code></li>
+<li><span class="m">Xiaomi MIX Fold 4</span> <code>-</code></li>
+</ul></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="install-title">Install</h2>
+        <p>Six steps. Use <code>adb</code> from a computer, or a file manager on the phone.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>Uninstall other builds</h3>
+            <p>Remove every other build of <code>com.kobbin.leica.wmrebuild</code>, including the original port. Different signing keys block updates. This deletes the app's settings.</p>
+            <div class="cmd"><pre><code>adb uninstall com.kobbin.leica.wmrebuild</code></pre><button class="copy" type="button" hidden data-done="Copied" data-fail="Select and copy">Copy</button></div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Download and check</h3>
+            <p>Get the APK for your phone from <a href="#download">Download</a> and compare it with <code>SHA256SUMS</code> from the same release.</p>
+            <div class="cmd"><pre><code>certutil -hashfile leica-gauguin-en-slim.apk SHA256   # Windows
+sha256sum leica-gauguin-en-slim.apk                  # Linux, macOS: shasum -a 256</code></pre></div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Install the APK</h3>
+            <p>Run <code>adb install &lt;file&gt;.apk</code>, or open it in a file manager and allow installs from unknown sources. On OriginOS, Funtouch and HyperOS you may need to turn off the install security check.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Grant permissions</h3>
+            <p>Camera, Microphone, Location (for the watermark), Photos and Notifications.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Allow background activity</h3>
+            <p>Set no battery restriction for the app. Otherwise the system may kill the background renderer and keep only the unprocessed photo.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Wait on first launch</h3>
+            <p>The app copies about 100 MB of models the first time it opens. Wait for it to finish before shooting.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="known-issues" aria-labelledby="issues-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="issues-title">Known issues</h2>
+      </div>
+      <ul class="issues">
+        <li><strong>Rear camera only.</strong> No front camera, video, portrait or night mode. The port exposes Pro, Leica Essential and Leica Styles.</li>
+        <li><strong>No RAW or DNG</strong> in Pro mode, only JPG and HEIF.</li>
+        <li><strong>Film looks</strong> show the M9 tone in the preview; the look is applied to the saved photo.</li>
+        <li><strong>iQOO 13</strong> has no 4x or 5x chip; digital zoom still works.</li>
+        <li><strong>Watermark</strong> shows the phone name from the original watermark config, not your phone.</li>
+        <li><strong>The porter's author dialog</strong> stays in its original language.</li>
+        <li><strong>Large APKs,</strong> 420 to 555 MB.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="request" aria-labelledby="request-title">
+    <div class="wrap request">
+      <div>
+        <h2 id="request-title">Request a new device</h2>
+        <p class="lede">A camera dump gives lens IDs, sensor sizes and focal lengths, which is what a profile needs.</p>
+        <ul>
+          <li>Phone name and model code</li>
+          <li>Device name and chipset</li>
+          <li>The camera dump as an attached file</li>
+          <li>Which lenses the stock camera offers (0.6x, 1x, 2x, 3x...)</li>
+        </ul>
+        <a class="btn btn-primary" href="https://github.com/hoanglt1223/leica-port/issues/new">Open an issue on GitHub</a>
+      </div>
+      <div class="cmd"><pre><code>adb shell getprop ro.product.model
+adb shell getprop ro.product.device
+adb shell getprop ro.soc.model
+adb shell dumpsys media.camera &gt; camera.txt</code></pre><button class="copy" type="button" hidden data-done="Copied" data-fail="Select and copy">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title">Questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is this an official Leica or Xiaomi app?</summary>
+          <p>No. This is an unofficial community project, not affiliated with, endorsed by or sponsored by Leica Camera AG, Xiaomi, vivo, OPPO or Qualcomm. The camera app is the work of its original porter and builds on Xiaomi software. This project only ships patch scripts, translations and patched builds.</p>
+        </details>
+        <details>
+          <summary>Why do I have to uninstall other builds first?</summary>
+          <p>These builds are signed with a different key from the original port and from other builds, so Android refuses to update over them. Uninstall every build of <code>com.kobbin.leica.wmrebuild</code> first. Uninstalling deletes the app's settings.</p>
+        </details>
+        <details>
+          <summary>Will it work on my phone?</summary>
+          <p>Only the Mi 10T Lite / Redmi Note 9 Pro 5G (gauguin) build has been tested on a phone. The POCO X8 Pro, iQOO 13 and iQOO Neo 11 builds pass static checks but have not been run on a phone yet. 261 other OPPO, vivo, Redmi and Xiaomi models have a profile in the app that nobody in this project has tried. On any other phone the app may open only the main camera, or not start.</p>
+        </details>
+        <details>
+          <summary>Does the app send data anywhere?</summary>
+          <p>The patch turns off OneTrack analytics, the camera cloud-config requests and the watermark network-time probe. Measured on gauguin, the app produced 0 bytes of network traffic over a launch plus 3 shots.</p>
+        </details>
+        <details>
+          <summary>Should I pick the slim or the full APK?</summary>
+          <p>Slim is recommended for gauguin and POCO X8 Pro. It drops models and DSP files that a phone without a Qualcomm Hexagon HTP DSP cannot use. The full build keeps every model and DSP file. On a Snapdragon 8 Elite phone, use an iQOO build.</p>
+        </details>
+        <details>
+          <summary>Why are Leica styles slow on my phone?</summary>
+          <p>Leica styles use the Qualcomm Hexagon DSP where available. Elsewhere they fall back to CPU, ONNX Runtime or LUT, which is slower: tens of seconds per photo. MediaTek and Exynos phones only get the fallback.</p>
+        </details>
+        <details>
+          <summary>Can I build it myself?</summary>
+          <p>Yes, if you have the original port APK (<code>com.kobbin.leica.wmrebuild</code> 8.0.0), which is not distributed here. The <a href="https://github.com/hoanglt1223/leica-port#build-from-source">repository README</a> lists the tools and the build commands. The scripts and translations are MIT licensed; the original app and the APKs are not.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>Disclaimer</h2>
+      <blockquote>
+        <p>Unofficial community project. Not affiliated with, endorsed by or sponsored by Leica Camera AG, Xiaomi, vivo, OPPO or Qualcomm. Leica, Xiaomi, HyperOS, MIUI, vivo, iQOO and other names are trademarks of their owners. The camera app itself is the work of its original porter and builds on Xiaomi software; this repo only contains our own patch scripts and translations. Use at your own risk.</p>
+      </blockquote>
+      <p class="fine">The scripts and translations are <a href="https://github.com/hoanglt1223/leica-port/blob/main/LICENSE">MIT licensed</a>. The original app, its code, models and assets, and the APKs on the Releases page are not covered by this licence and belong to their respective owners. Owners who want something removed can <a href="https://github.com/hoanglt1223/leica-port/issues">open an issue</a>.</p>
+    </div>
+    <div>
+      <h2>Links</h2>
+      <ul>
+        <li><a href="https://github.com/hoanglt1223/leica-port">Source on GitHub</a></li>
+        <li><a href="https://github.com/hoanglt1223/leica-port/releases">Releases</a></li>
+        <li><a href="https://github.com/hoanglt1223/leica-port/blob/main/device-profiles.md">Device profiles</a></li>
+        <li><a href="https://github.com/hoanglt1223/leica-port/issues">Issues</a></li>
+        <li><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
