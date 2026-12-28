@@ -6,10 +6,11 @@
 # (donor120 reads lm_leica-v4 instead, see slim_patch.py) and resource locales other than en/vi/zh-CN.
 # -Target iqooneo11 | iqoo13: out\leica-<target>-en.apk for iQOO Neo 11 / iQOO 13 (SM8750, HTP V79): <target>-profile.json, all
 # model and dsp assets kept, style runners and assets/leica-v4 switched to the in-APK HTP V79 kit (iqoo_patch.py).
+# -Target pocox8pro [-Slim]: out\leica-pocox8pro-en[-slim].apk for POCO X8 Pro / REDMI Turbo 5 (klee, Dimensity 8500, no HTP).
 # Needs: java 17 (javac), python 3, Android SDK platform android.jar + build-tools (zipalign, apksigner, aapt2, d8), Pillow, tools\bin\{smali,baksmali}.jar.
-param([string]$Apk, [switch]$Slim, [ValidateSet('gauguin', 'iqooneo11', 'iqoo13')][string]$Target = 'gauguin')
+param([string]$Apk, [switch]$Slim, [ValidateSet('gauguin', 'pocox8pro', 'iqooneo11', 'iqoo13')][string]$Target = 'gauguin')
 $ErrorActionPreference = 'Stop'
-$iqoo = $Target -ne 'gauguin'
+$iqoo = $Target -like 'iqoo*'
 if ($iqoo -and $Slim) { throw "-Slim drops the HTP assets $Target needs" }
 $root = Split-Path $PSScriptRoot -Parent
 $orig = if ($Apk) { $Apk } else { Join-Path $root 'leica-installed.apk' }  # original Leica Port 8.x APK
@@ -93,7 +94,7 @@ if (-not (Test-Path $ks)) {
     Run keytool @('-genkeypair', '-keystore', $ks, '-alias', 'leica', '-keyalg', 'RSA', '-keysize', '3072', '-validity', '10000',
         '-dname', 'CN=gauguin test', '-storepass:file', $passFile, '-keypass:file', $passFile)
 }
-$out = Join-Path $outDir $(if ($iqoo) { "leica-$Target-en.apk" } elseif ($Slim) { 'leica-gauguin-en-slim.apk' } else { 'leica-gauguin-en.apk' })
+$out = Join-Path $outDir "leica-$Target-en$(if ($Slim) { '-slim' }).apk"
 Run "$bt\apksigner.bat" @('sign', '--ks', $ks, '--ks-key-alias', 'leica', '--ks-pass', "file:$passFile",
     '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'true', '--v3-signing-enabled', 'true', '--out', $out, "$work\aligned.apk")
 Run "$bt\apksigner.bat" @('verify', $out)

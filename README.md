@@ -35,6 +35,7 @@ translations, and per-device lens profiles. Ready-made APKs are on the
 | Status | Phones | Build | Evidence |
 |---|---|---|---|
 | **Tested** | Xiaomi Mi 10T Lite 5G / Redmi Note 9 Pro 5G / Mi 10i (`gauguin`, SM7225) on LineageOS 24 | `leica-gauguin-en-slim.apk`, `leica-gauguin-en.apk` (full) | Photos at 1x, 0.6x, 2x; Pro manual ISO/shutter/WB; M9, M9+, M10-R and film styles; Styles editor; watermark; lens switch 15/15 without freeze; no network traffic |
+| **Built, not tested** | POCO X8 Pro / REDMI Turbo 5 (`klee`, 2511FPC34G, 2511FPC34I, 2511FRT34C, Dimensity 8500) | `leica-pocox8pro-en-slim.apk`, `leica-pocox8pro-en.apk` (full) | Static checks only. Profile from published specs (50MP main + 8MP ultrawide, 2x crop); camera ids not measured. No Hexagon DSP, so styles run on CPU |
 | **Built, not tested** | vivo iQOO 13 (V2408A, V2408, I2401) | `leica-iqoo13-en.apk` | Static checks only (signature, alignment, manifest, profile JSON). Not yet run on a phone |
 | **Built, not tested** | vivo iQOO Neo 11 (V2520A) | `leica-iqooneo11-en.apk` | Static checks only. Not yet run on a phone |
 | **Profile in the app, untested** | 261 OPPO, vivo, Redmi and Xiaomi models listed in [device-profiles.md](device-profiles.md) | Any build; the app auto-selects the profile by model code | Profiles come from manufacturer specs in the original app. Nobody in this project has tried them |
@@ -47,7 +48,7 @@ Notes:
   0.6x/1x/2x, film styles, no crash, no notification). The slim build is smaller and is
   enough for gauguin.
 - Every build contains the 261 built-in profiles plus the profile of its own target phone
-  (gauguin, iQOO 13 or iQOO Neo 11). The gauguin slim build lacks the DSP files that HTP phones use, so on a
+  (gauguin, POCO X8 Pro, iQOO 13 or iQOO Neo 11). The gauguin slim build lacks the DSP files that HTP phones use, so on a
   Snapdragon 8 Elite phone use an iQOO build.
 - Leica styles use the Qualcomm Hexagon DSP where available and fall back to CPU / ONNX
   Runtime / LUT elsewhere (slower, tens of seconds per photo). MediaTek and Exynos phones
@@ -110,6 +111,8 @@ jars in `tools/bin/`.
 ```powershell
 # gauguin, slim
 powershell -ExecutionPolicy Bypass -File scripts\build-leica-gauguin.ps1 -Apk <original.apk> -Slim
+# POCO X8 Pro / REDMI Turbo 5 (slim is enough: no HTP on Dimensity)
+powershell -ExecutionPolicy Bypass -File scripts\build-leica-gauguin.ps1 -Apk <original.apk> -Target pocox8pro -Slim
 # iQOO 13 / iQOO Neo 11
 powershell -ExecutionPolicy Bypass -File scripts\build-leica-gauguin.ps1 -Apk <original.apk> -Target iqoo13
 ```
@@ -133,7 +136,7 @@ tắt, tắt telemetry, thêm 8 style film. Dự án không chính thức, khôn
 Xiaomi.
 
 - **Đã thử:** Mi 10T Lite / Redmi Note 9 Pro 5G (gauguin), LineageOS 24.
-- **Đã build, chưa thử:** iQOO 13, iQOO Neo 11.
+- **Đã build, chưa thử:** POCO X8 Pro / REDMI Turbo 5, iQOO 13, iQOO Neo 11.
 - **Có profile trong app, chưa ai thử:** 261 máy OPPO, vivo, Redmi, Xiaomi
   ([device-profiles.md](device-profiles.md)).
 

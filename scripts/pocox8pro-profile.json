@@ -1,0 +1,20 @@
+{
+  "id": "poco/poco-x8-pro-klee",
+  "brand": "xiaomi",
+  "name": "POCO X8 Pro / REDMI Turbo 5 (klee)",
+  "year": 2026,
+  "source": "https://www.mi.com/global/support/faq/details/KA-676361/",
+  "sources": ["https://www.gsmarena.com/poco_x8_pro-review-2946.php", "https://memeosupdates.com/specs/klee"],
+  "codes": ["klee", "2511FPC34G", "2511FPC34I", "2511FRT34C"],
+  "lenses": [
+    {"role": "ultra", "mm": 0, "ratio": 0, "ratio_origin": "runtime_metadata_required", "focal_status": "runtime_metadata_required"},
+    {"role": "main", "mm": 0, "ratio": 1, "ratio_origin": "derived", "focal_status": "runtime_metadata_required"},
+    {"role": "tele", "mm": 0, "ratio": 2, "ratio_origin": "digital_crop_of_main", "focal_status": "no_optical_tele"}
+  ],
+  "note": "50MP main (f/1.5, OIS) + 8MP ultrawide (f/2.2). No telephoto; 2x is a crop of the main. Dimensity 8500: no Hexagon DSP, styles run on CPU. Camera ids not measured on a phone yet.",
+  "audit_date": "2026-12-28",
+  "aliases": ["POCO X8 Pro", "REDMI Turbo 5", "Redmi Turbo 5"],
+  "auxiliary_lenses": [],
+  "binding_policy": "runtime_sensor_and_session_validation",
+  "ambiguous_codes": []
+}
